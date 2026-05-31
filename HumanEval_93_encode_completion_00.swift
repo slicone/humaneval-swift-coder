@@ -1,0 +1,30 @@
+
+/// Write a function that takes a message, and encodes in such a 
+/// way that it swaps case of all letters, replaces all vowels in 
+/// the message with the letter that appears 2 places ahead of that 
+/// vowel in the english alphabet. 
+/// Assume only letters. 
+/// Examples:
+/// >>> encode(message: "test")
+/// "TGST"
+/// >>> encode(message: "This is a message")
+/// "tHKS KS C MGSSCGG"
+func encode(message: String) -> String {
+
+    let vowels = ["a", "e", "i", "o", "u"]
+    var encodedMessage = ""
+    
+    for char in message {
+        if vowels.contains(String(char)) {
+            let index = vowels.index(of: String(char))!
+            let nextVowelIndex = (index + 2) % vowels.count
+            let nextVowel = vowels[nextVowelIndex]
+            encodedMessage += String(nextVowel)
+        } else {
+            let newChar = String(char).uppercased() == char ? String(char).lowercased() : String(char).uppercased()
+            encodedMessage += newChar
+        }
+    }
+    
+    return encodedMessage
+}
